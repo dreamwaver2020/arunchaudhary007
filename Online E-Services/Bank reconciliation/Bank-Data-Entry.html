@@ -404,6 +404,8 @@
 </script>
 
 <script>
+    let editingIndex = null;
+
     const DEFAULT_DATA = [
         { bank: "Laxmi Sunrise Bank", branch: "Itahari, Sunsari", accNo: "", date: "2026-07-16", sw: "5,807,298.18", bankVal: "5,819,719.34", reason: "", solution: "Next Month will be Reconcile" },
         { bank: "Nepal Bank Ltd.", branch: "Itahari, Sunsari", accNo: "", date: "2026-07-16", sw: "1,733.00", bankVal: "0.00", reason: "", solution: "" },
@@ -554,14 +556,15 @@
 
     async function saveAllData(isManual = false) {
         let currentRecord = collectData();
-        
         let history = JSON.parse(localStorage.getItem('bankReconHistory')) || [];
 
-        let existingIndex = history.findIndex(h => h.period.toLowerCase() === currentRecord.period.toLowerCase());
-        if (existingIndex !== -1) {
-            history[existingIndex] = currentRecord;
+        // Pratek save ba notun entry tebe alada independent card hisabe push hobe (overwrite hobe na)
+        // Jodi editingIndex thake ebong sheti valid hoi, tobe oi index update hobe, onnyathai notun push hobe.
+        if (editingIndex !== null && history[editingIndex]) {
+            history[editingIndex] = currentRecord;
         } else {
             history.push(currentRecord);
+            editingIndex = history.length - 1;
         }
 
         localStorage.setItem('bankReconHistory', JSON.stringify(history));
@@ -582,7 +585,8 @@
     }
 
     function startNewMonth() {
-        if (confirm("पुराना महिनाको डाटा History मा सुरक्षित छ। नयाँ महिनाको नयाँ डाटा इन्ट्री सुरु गर्ने?")) {
+        if (confirm("Notun date ba entry er jonno notun independent statement record suru korte chan?")) {
+            editingIndex = null; // reset kore notun entry push korar jonno
             saveAllData(true);
 
             document.getElementById('masterDate').value = '';
@@ -596,7 +600,7 @@
                 tr.children[9].innerText = '';
                 calculateRow(tr.children[5]);
             });
-            document.getElementById('editablePeriod').innerText = "Bhadra 2082";
+            document.getElementById('editablePeriod').innerText = "Shrawan 2082 - Day " + ((JSON.parse(localStorage.getItem('bankReconHistory'))?.length || 0) + 1);
             saveAllData(true);
         }
     }
@@ -646,17 +650,33 @@
             if (fbHistory) history = fbHistory;
         }
 
-        if (history && history.length > 0) {
+        let editData = sessionStorage.getItem('editReconData');
+        let editIndex = sessionStorage.getItem('editReconIndex');
+
+        if (editData && editIndex !== null) {
+            let record = JSON.parse(editData);
+            editingIndex = parseInt(editIndex);
+            if (record.period) document.getElementById('editablePeriod').innerText = record.period;
+            if (record.rowsData) renderTable(record.rowsData);
+            if (record.signatures) {
+                for (let key in record.signatures) {
+                    let el = document.getElementById(key);
+                    if (el) el.innerText = record.signatures[key];
+                }
+            }
+            sessionStorage.removeItem('editReconData');
+            sessionStorage.removeItem('editReconIndex');
+        } else if (history && history.length > 0) {
             let latest = history[history.length - 1];
+            editingIndex = history.length - 1;
             if (latest.period) document.getElementById('editablePeriod').innerText = latest.period;
             if (latest.rowsData) renderTable(latest.rowsData);
         } else {
             renderTable(DEFAULT_DATA);
+            editingIndex = null;
         }
         
-        // Force Update New Signature Names
         updateSignatures();
-        saveAllData(false);
     }
 
     window.onload = function() {
