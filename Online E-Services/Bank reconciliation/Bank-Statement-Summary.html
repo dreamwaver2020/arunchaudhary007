@@ -348,11 +348,11 @@
         .sig-name { font-size: 12px; font-weight: 700; color: var(--primary-blue); margin-top: 2px; }
         .sig-designation { font-size: 10px; color: var(--text-muted); }
 
-        @page { size: A4 landscape; margin: 6mm; }
+        @page { size: A4 landscape; margin: 0; }
 
         @media print {
             .filter-card, .top-bar, .no-print, #statementList, .pagination-container, .card-actions, .btn-single-row-print { display: none !important; }
-            body { padding: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10px; }
+            body { padding: 6mm; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10px; }
             .container { border: none; box-shadow: none; padding: 0; width: 100%; max-width: 100%; }
             .modal { display: block !important; position: relative; background: transparent; backdrop-filter: none; }
             .modal-content { margin: 0; width: 100%; padding: 0; box-shadow: none; max-height: none; overflow: visible; }
@@ -368,8 +368,8 @@
             .modal-header-card h3 { font-size: 11px; margin-bottom: 2px; }
             .modal-header-card h4 { font-size: 12px; color: #6EE7B7 !important; }
 
-            table { font-size: 8.5px; width: 100%; table-layout: fixed; }
-            th { font-size: 8px; padding: 4px 2px; background-color: #F1F5F9 !important; border: 1px solid #CBD5E1; }
+            table { font-size: 12.5px; width: 100%; table-layout: fixed; }
+            th { font-size: 10px; padding: 4px 2px; background-color: #F1F5F9 !important; border: 1px solid #CBD5E1; }
             td { padding: 3px 4px; border: 1px solid #E2E8F0; word-break: break-word; white-space: normal; }
 
             .signature-section { margin-top: 20px; gap: 10px; }
