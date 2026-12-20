@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Appraisal Form - Optimized</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Sagarmatha';
+            src: local('Sagarmatha'), local('Preeti');
+        }
+
+        @font-face {
+            font-family: 'FantasyHimali';
+            src: local('FantasyHimali'), local('Fontasy Himali');
+        }
+
+        body { 
+            background-color: #f0f2f5; 
+            padding: 10px 0;
+        }
+
+        .sagarmatha-text, label, input, textarea, th, td, h2, h3, h4, h5, p, span {
+            font-family: 'Sagarmatha', 'Preeti', serif !important;
+            font-size: 19px; 
+            font-weight: bold !important;
+            margin: 0;
+            line-height: 1.1 !important; 
+        }
+
+        .himali-font {
+            font-family: 'FantasyHimali', serif !important;
+        }
+
+        .form-container { 
+            width: 210mm; 
+            min-height: 297mm; 
+            margin: auto; 
+            background: #fff; 
+            padding: 15mm 12mm 12mm 12mm; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header-section { 
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-top: 8px; 
+            margin-bottom: 25px; 
+            border-bottom: 2px solid #000; 
+            padding-bottom: 15px; 
+            gap: 15px;
+        }
+
+        .company-logo {
+            width: 110px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .header-text-content {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .header-section h2 { 
+            font-size: 26px !important; 
+            margin-bottom: 8px; 
+            white-space: normal;
+        }
+
+        .header-section h4 { 
+            font-size: 26px !important; 
+            text-align: center;
+            width: 100%;
+            margin-top: 8px;
+            margin-left: -100px;
+            text-decoration: none !important;
+        }
+
+        .newspaper-layout {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .column { flex: 1; }
+
+        .compact-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px; 
+        }
+
+        .compact-label { white-space: nowrap; margin-right: 5px; }
+
+        .input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            min-width: 50px;
+            flex-grow: 1;
+            border-bottom: 1px dotted #000;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 0 2px !important;
+            margin: 0;
+            background: transparent !important; 
+            border: none;
+            outline: none;
+            letter-spacing: 0px !important;
+            word-spacing: 0px !important;
+        }
+
+        .evaluator-line {
+            display: flex;
+            align-items: baseline;
+            white-space: nowrap;
+            margin-bottom: 6px;
+        }
+
+        .evaluator-line .input-wrapper {
+            flex-grow: 1;
+            margin-left: 5px;
+        }
+
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #000 !important;
+            padding: 1px 2px; 
+            font-size: 16px;
+            vertical-align: middle;
+        }
+
+        #loanTable th:nth-child(1), #loanTable td:nth-child(1) { width: 30px; }
+        #loanTable th:nth-child(2), #loanTable td:nth-child(2) { width: 80px; }
+        #loanTable th:nth-child(3), #loanTable td:nth-child(3) { width: 90px; }
+        #loanTable th:nth-child(4), #loanTable td:nth-child(4) { width: 70px; }
+        #loanTable th:nth-child(5), #loanTable td:nth-child(5) { width: 70px; }
+
+        .table input { width: 100%; border: none; background: #fff; text-align: center; height: 24px; }
+        .table textarea { width: 100%; border: none; background: #fff; text-align: left; resize: none; overflow: hidden; display: block; min-height: 24px; line-height: 1.1; }
+
+        .side-menu {
+            position: fixed; left: 15px; top: 40px; background: white; padding: 12px;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; gap: 8px; width: 160px; z-index: 1000;
+        }
+
+        .btn-add-row {
+            background-color: #000; color: #fff; border-radius: 50%; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; margin: 8px auto; font-size: 20px;
+        }
+
+        /* ===== SEARCH / STATUS (from Advance Rin Form) ===== */
+        .search-container { margin-top: 5px; position: relative; }
+        .search-box { width: 100%; font-family: sans-serif !important; font-size: 14px; padding: 4px; border: 1px solid #ccc; border-radius: 4px; font-weight: normal !important; }
+        .search-results { max-height: 150px; overflow-y: auto; background: #fff; border: 1px solid #ddd; border-radius: 4px; display: none; padding: 0; margin: 5px 0 0 0; list-style: none; }
+        .search-results li { padding: 4px 8px; cursor: pointer; font-family: sans-serif !important; font-size: 14px; font-weight: normal !important; border-bottom: 1px solid #eee; text-align: left; }
+        .search-results li:hover { background: #f0f2f5; }
+        .search-results li .del-rec { margin-left: 8px; color: #dc3545; font-size: 14px; flex-shrink: 0; }
+        .search-results li .del-rec:hover { transform: scale(1.25); }
+
+        .status-indicator { font-size: 11px; font-weight: bold; margin-top: 2px; color: #666; display: flex; align-items: center; gap: 4px; }
+        .status-dot { width: 8px; height: 8px; background: #e74c3c; border-radius: 50%; display: inline-block; }
+        .status-dot.connected { background: #2ecc71; }
+
+        /* ===== ADMIN LOGIN BOX STYLES ===== */
+        .admin-login-box {
+            display: none;
+            position: fixed;
+            background: white;
+            border: 2px solid #dc3545;
+            border-radius: 6px;
+            padding: 10px;
+            width: 220px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            top: 324px;
+            left: 15px;
+        }
+        .admin-login-box.show { display: block; }
+        .admin-login-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px !important;
+            color: #dc3545;
+            text-align: center;
+            font-family: sans-serif !important;
+            font-weight: bold;
+        }
+        .admin-login-box input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: sans-serif !important;
+            box-sizing: border-box;
+        }
+        .admin-login-box input:focus {
+            outline: none;
+            border-color: #dc3545;
+            box-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+        }
+        .admin-login-box-buttons { display: flex; gap: 6px; margin-top: 8px; }
+        .admin-login-box-btn {
+            flex: 1;
+            padding: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: sans-serif !important;
+            transition: 0.2s;
+        }
+        .admin-login-box-btn.login { background: #28a745; color: white; }
+        .admin-login-box-btn.login:hover { background: #218838; }
+        .admin-login-box-btn.cancel { background: #6c757d; color: white; }
+        .admin-login-box-btn.cancel:hover { background: #5a6268; }
+        .admin-login-box-message {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 12px !important;
+            font-weight: bold;
+            font-family: sans-serif !important;
+            min-height: 18px;
+        }
+        .admin-login-box-error { color: #dc3545; }
+        .admin-login-box-success { color: #28a745; }
+        .admin-status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 5px 0;
+            border-radius: 20px;
+            font-size: 12px !important;
+            font-weight: bold !important;
+            font-family: sans-serif !important;
+        }
+        .admin-status-badge.locked { background: #dc3545; color: white; }
+        .admin-status-badge.unlocked { background: #28a745; color: white; }
+
+        @media print {
+            @page { size: A4; margin: 5mm 10mm 5mm 5mm; }
+            body { background: white; padding: 0; }
+            .form-container { box-shadow: none; border: none; width: 100%; padding: 5mm 10mm 5mm 5mm; margin: 0; }
+            .side-menu, .btn-add-row, .no-print, .admin-login-box { display: none !important; }
+            .input-wrapper { border-bottom: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ADMIN LOGIN POPUP BOX ===== -->
+<div id="adminLoginBox" class="admin-login-box">
+    <h4>🔐 Admin Passcode</h4>
+
+    <input
+        type="password"
+        id="adminPasscode"
+        placeholder="Passcode दिनुहोस्"
+        autocomplete="off"
+    >
+
+    <div class="admin-login-box-buttons">
+        <button class="admin-login-box-btn login" onclick="validateAdminPasscode()">Login</button>
+        <button class="admin-login-box-btn cancel" onclick="closeAdminLoginBox()">Close</button>
+    </div>
+
+    <div id="adminLoginMessage" class="admin-login-box-message"></div>
+</div>
+
+<div class="side-menu no-print">
+    <button onclick="window.print()" class="btn btn-dark btn-sm">🖨️ प्रिन्ट</button>
+    <button onclick="newForm()" class="btn btn-outline-dark btn-sm">🆕 नयाँ फारम</button>
+    <button onclick="cloudSaveRecord()" class="btn btn-success btn-sm fw-bold">☁️ Cloud Save</button>
+    <button onclick="localSaveRecord()" class="btn btn-primary btn-sm fw-bold">📥 Local Save</button>
+    <button onclick="triggerRestore()" class="btn btn-warning btn-sm fw-bold">📂 Restore Backup</button>
+    <button onclick="deleteCurrentRecord()" class="btn btn-outline-danger btn-sm fw-bold">🗑️ Delete Record</button>
+    <button onclick="openAdminLoginBox()" class="btn btn-danger btn-sm fw-bold">🔐 Admin Only</button>
+    <div id="adminStatusBadge" class="admin-status-badge locked">🔒 लक गरिएको छ</div>
+    <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="localRestoreRecord(this)">
+    <hr style="margin:3px 0">
+    <div class="search-container">
+        <label style="font-family:sans-serif !important; font-size:12px; font-weight:bold !important;">Search (English Name):</label>
+        <input type="text" id="dbSearch" class="search-box" placeholder="Type Ram, Shyam...">
+        <ul id="searchResults" class="search-results"></ul>
+    </div>
+    <div class="status-indicator" id="statusInd">
+        <span class="status-dot" id="statusDot"></span><span id="statusText" style="font-family:sans-serif !important;">Connecting...</span>
+    </div>
+    <div id="recordCount" class="status-indicator" style="font-family:sans-serif !important; font-size:13px; color:#198754;">📊 Total Records: --</div>
+    <hr style="margin:3px 0">
+</div>
+
+<div class="form-container">
+    <div class="header-section">
+        <img src="https://github.com/dreamwaver2020/arunchaudhary007/blob/main/udgam%20logo.JPG?raw=true" alt="Logo" class="company-logo">
+        <div class="header-text-content">
+            <h2 class="sagarmatha-text">pb\ud art tyf C0f ;xsf/L ;++:yf lnld6]8, O{6x/L ;'g;/L</h2>
+            <h4 class="sagarmatha-text">C0f d'Nofªsg kmf/d</h4>
+        </div>
+    </div>
+
+    <form id="loanForm">
+        <div class="newspaper-layout">
+            <div class="column">
+                <div class="compact-row"><span class="compact-label">cfj]bssf] gfd y/M</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label"> :yfoL 7]ufgfM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">;Dks{ g+Da/M</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">Afrt z'? u/]sf] ldltM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">xfn;Ddsf] artM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">shf{ lng'sf] pb]ZoM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">cGo ;+:yfsf] C0f ltg{] afgLM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row">
+                    <span class="compact-label">OHht ÷ k|lti7fM</span>
+                    <span class="input-wrapper" style="max-width: 100px;"><input type="text" class="auto-save"></span>
+                    <span class="compact-label ms-2">b}lgs artM ?=</span>
+                    <span class="input-wrapper"><input type="text" class="auto-save"></span>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="compact-row"><span class="compact-label">;b:obtf{ g+Da/M</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">xfnsf] 7]ufgfM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">;b:obtf{ ldlTfM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">xfn;Ddsf] z]o/M </span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">lgoldtartM </span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">ls:tfltg{] Ifdtf ÷ afgLM</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label">kl/jf/sf] ;xdtLM ePsf]÷gePsf]</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+                <div class="compact-row"><span class="compact-label"> sn]S6/M</span> <span class="input-wrapper"><input type="text" class="auto-save"></span></div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <table class="table table-bordered text-center" id="loanTable">
+                <thead>
+                    <tr class="table-light">
+                        <th class="himali-font"></th>
+                        <th>ldlt</th>
+                        <th>shf{ lnPsf] /sd</th>
+                        <th>cjwL</th>
+                        <th>ls:tf</th>
+                        <th>lt/]sf] t/Lsf / ljj/0f</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+            <div class="no-print" style="display: flex; gap: 10px; align-items: center; margin-top: 10px; justify-content: flex-start;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSymbolSection2()">प्रतीक</button>
+                <button type="button" class="btn-add-row" onclick="addRow()">+</button>
+            </div>
+            <div id="symbolSection2" style="display: none; text-align: center; margin-top: 15px;">
+                <img src="https://raw.githubusercontent.com/dreamwaver2020/arunchaudhary007/main/Pictures/Preeti%20Font%20Keyboard.JPG" style="max-width: 100%; height: auto; border: 1px solid #ccc; padding: 10px;">
+            </div>
+        </div>
+
+        <div class="row mt-4" style="page-break-inside: avoid;">
+            <div class="col-7">
+                <h5 class="fw-bold text-decoration-underline mb-3">d'Nofªsg stf{M</h5>
+
+                <div class="evaluator-line">
+                    <span class="himali-font" style="font-family: 'Sagarmatha', serif !important;">!_</span>
+                    <span class="ms-1">;+of]hs —</span>
+                    <span class="input-wrapper" style="max-width: 250px;"><input type="text" class="auto-save" data-default="jL/ axfb'/ clwsf/L"></span>
+                </div>
+
+                <div class="evaluator-line">
+                    <span class="himali-font" style="font-family: 'Sagarmatha', serif !important;">@_</span>
+                    <span class="ms-1">;b:o —</span>
+                    <span class="input-wrapper" style="max-width: 250px;"><input type="text" class="auto-save" data-default="cd/ axfb'/ s'“j/"></span>
+                </div>
+
+                <div class="evaluator-line">
+                    <span class="himali-font" style="font-family: 'Sagarmatha', serif !important;">#_</span>
+                    <span class="ms-1">;b:o —</span>
+                    <span class="input-wrapper" style="max-width: 250px;"><input type="text" class="auto-save" data-default="kz'ktL a:g]t"></span>
+                </div>
+
+                <div class="evaluator-line">
+                    <span class="himali-font" style="font-family: 'Sagarmatha', serif !important;">$_</span>
+                    <span class="ms-1">;b:o —</span>
+                    <span class="input-wrapper" style="max-width: 250px;"><input type="text" class="auto-save" data-default="8an s'df/L rDnfufO{"></span>
+                </div>
+
+                <div class="evaluator-line">
+                    <span class="himali-font" style="font-family: 'Sagarmatha', serif !important;">%_</span>
+                    <span class="ms-1">;b:o —</span>
+                    <span class="input-wrapper" style="max-width: 250px;"><input type="text" class="auto-save" data-default="kZ'/'fdSrf}w/L"></span>
+                </div>
+            </div>
+
+            <div class="col-5 text-end pe-0">
+                <h5 class="fw-bold text-decoration-underline mb-2">tof/ kfg{]</h5>
+                
+                <div class="evaluator-line justify-content-end" style="margin-top: 10px;">
+                    <span class="input-wrapper" style="max-width: 240px;"><input type="text" class="auto-save text-end" data-default="rGb| k|;fb 9sfn"></span>
+                </div>
+
+                <div class="evaluator-line justify-content-end mt-3">
+                    <span>ldltM</span>
+                    <span class="input-wrapper ms-1" style="max-width: 140px;"><input type="text" class="auto-save text-end" data-default="2083/05/04"></span>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+<script>
+    const nepaliNumbers = ['१', '२', '३', '४', '५', '६', '७', '८', '९', '१०', '११', '१२', '१३', '१४', '१५', '१६', '१७', '१८', '१९', '२०'];
+    
+    const capsMap = {'1':'!', '2':'@', '3':'#', '4':'$', '5':'%', '6':'^', '7':'&', '8':'*', '9':'(', '0':')',
+         '-': '–',
+        '/': '/'
+    };
+
+    let fileHandle = null;
+
+    // ===== FIREBASE CONFIGURATION (same project as Advance Rin Form) =====
+    let db = null;
+    let firebaseConnected = false;
+
+const firebaseConfig = {
+        apiKey: "AIzaSyDucgbf71cGo_Fmvk04VWgCml9KDJ54ehI",
+        authDomain: "udgamsaving007.firebaseapp.com",
+        databaseURL: "https://udgamsaving007-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "udgamsaving007",
+        storageBucket: "udgamsaving007.firebasestorage.app",
+        messagingSenderId: "549982777033",
+        appId: "1:549982777033:web:095b5107ab9afa99266718",
+        measurementId: "G-MV5K3D4MZD"
+    };
+
+    // Cloud paths: exactly the same nodes as Advance Rin Form (same Firebase rules).
+    const CLOUD_INDEX_PATH   = 'records_index';
+    const CLOUD_DETAILS_PATH = 'records_details';
+
+    // Initialize Firebase
+    try {
+        if (typeof firebase !== 'undefined') {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+
+            // Connection Status handling
+            const connectedRef = db.ref(".info/connected");
+            connectedRef.on("value", (snap) => {
+                const dot = document.getElementById('statusDot');
+                const txt = document.getElementById('statusText');
+                if (snap.val() === true) {
+                    firebaseConnected = true;
+                    dot.className = "status-dot connected";
+                    txt.innerText = "Live Connected ☁️";
+                } else {
+                    firebaseConnected = false;
+                    dot.className = "status-dot";
+                    txt.innerText = "Disconnected";
+                }
+            });
+            console.log('Firebase initialized successfully');
+        } else {
+            throw new Error('Firebase library not loaded');
+        }
+    } catch (error) {
+        console.error('Firebase initialization failed:', error);
+        firebaseConnected = false;
+        const txt = document.getElementById('statusText');
+        if (txt) txt.innerText = "Local Mode Only";
+        const dot = document.getElementById('statusDot');
+        if (dot) dot.className = "status-dot";
+    }
+
+    // Global App State
+    let currentEnglishName = null;
+    let loadedRecordId = null;   // cloud record currently open for edit/delete
+    let allIndexRecords = {};
+
+    function toRecordId(name) {
+        return name.toLowerCase().replace(/[^a-z0-9]/g, "_");
+    }
+
+    function updateFont(el) {
+        if(!el) return;
+        const hasNumbers = /[!@#$%^&*()]/.test(el.value);
+        el.style.fontFamily = hasNumbers ? "'FantasyHimali', serif" : "'Sagarmatha', serif";
+    }
+
+    document.addEventListener('keypress', function(e) {
+        if (e.target.closest && e.target.closest('.side-menu, .admin-login-box')) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            const isCaps = e.getModifierState('CapsLock');
+            if (isCaps && capsMap[e.key]) {
+                e.preventDefault();
+                const start = e.target.selectionStart;
+                const end = e.target.selectionEnd;
+                e.target.value = e.target.value.substring(0, start) + capsMap[e.key] + e.target.value.substring(end);
+                e.target.selectionStart = e.target.selectionEnd = start + 1;
+                updateFont(e.target);
+                saveToLocalStorage();
+            }
+        }
+    });
+
+    function addRow(values = null) {
+        const tableBody = document.getElementById('tableBody');
+        const rowCount = tableBody.rows.length;
+        const newRow = tableBody.insertRow();
+        const num = nepaliNumbers[rowCount] || (rowCount + 1);
+        const d = values || ['', '', '', '', '', ''];
+        
+        newRow.innerHTML = `
+            <td class="himali-font">${num}</td>
+            <td><input type="text" value="${d[1] || ''}" oninput="updateFont(this)"></td>
+            <td><input type="text" value="${d[2] || ''}" oninput="updateFont(this)"></td>
+            <td><input type="text" value="${d[3] || ''}" oninput="updateFont(this)"></td>
+            <td><input type="text" value="${d[4] || ''}" oninput="updateFont(this)"></td>
+            <td><textarea rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';updateFont(this)">${d[5] || ''}</textarea></td>
+        `;
+        
+        newRow.querySelectorAll('input, textarea').forEach(el => {
+            updateFont(el);
+            if(el.tagName === 'TEXTAREA') {
+                el.style.height = 'auto';
+                el.style.height = el.scrollHeight + 'px';
+            }
+        });
+    }
+
+    function saveToLocalStorage() {
+        const formData = {
+            mainInputs: Array.from(document.querySelectorAll('.auto-save')).map(i => i.value),
+            tableData: Array.from(document.querySelectorAll('#tableBody tr')).map(row => 
+                Array.from(row.querySelectorAll('input, textarea')).map(c => c.value)
+            )
+        };
+        localStorage.setItem('sagarmatha_form_data', JSON.stringify(formData));
+    }
+
+    function loadFromLocalStorage() {
+        const saved = localStorage.getItem('sagarmatha_form_data');
+        const tableBody = document.getElementById('tableBody');
+        tableBody.innerHTML = "";
+        
+        const mainInputs = document.querySelectorAll('.auto-save');
+
+        if (saved) {
+            const data = JSON.parse(saved);
+            data.mainInputs.forEach((val, i) => { 
+                if(mainInputs[i]) { 
+                    mainInputs[i].value = (val !== "" && val !== null) ? val : (mainInputs[i].dataset.default || ""); 
+                    updateFont(mainInputs[i]); 
+                } 
+            });
+            if (data.tableData) {
+                data.tableData.forEach(rowData => {
+                    const formattedRow = rowData.length === 5 ? ['', ...rowData] : rowData;
+                    addRow(formattedRow);
+                });
+            }
+        } else { 
+            mainInputs.forEach(i => {
+                if (i.dataset.default) {
+                    i.value = i.dataset.default;
+                }
+                updateFont(i);
+            });
+            for(let i=0; i<6; i++) addRow(); 
+        }
+    }
+
+    async function handleSave() {
+        saveToLocalStorage();
+        const data = localStorage.getItem('sagarmatha_form_data');
+        try {
+            if (!fileHandle) {
+                fileHandle = await window.showSaveFilePicker({
+                    suggestedName: 'backup.json',
+                    types: [{ description: 'JSON File', accept: {'application/json': ['.json']} }]
+                });
+            }
+            const writable = await fileHandle.createWritable();
+            await writable.write(data);
+            await writable.close();
+            alert("सफलतापूर्वक सेभ गरियो!");
+        } catch (err) { console.log("Save Cancelled"); }
+    }
+
+    function restoreFromFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                localStorage.setItem('sagarmatha_form_data', e.target.result);
+                document.getElementById('tableBody').innerHTML = "";
+                const mainInputs = document.querySelectorAll('.auto-save');
+                data.mainInputs.forEach((val, i) => { 
+                    if(mainInputs[i]) { mainInputs[i].value = val; updateFont(mainInputs[i]); } 
+                });
+                data.tableData.forEach(rowData => {
+                    const formattedRow = rowData.length === 5 ? ['', ...rowData] : rowData;
+                    addRow(formattedRow);
+                });
+                alert("डाटा सफलतापूर्वक रिस्टोर भयो।");
+            } catch (err) { alert("Error: फाइलको संरचना मिलेन।"); }
+        };
+        reader.readAsText(file);
+    }
+
+    document.body.addEventListener('input', (e) => {
+        if (e.target.closest && e.target.closest('.side-menu, .admin-login-box')) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            updateFont(e.target);
+            saveToLocalStorage();
+        }
+    });
+
+    function newForm() {
+        if(confirm("नयाँ फारम खोल्दा अहिलेको डाटा हराउनेछ। जारी राख्ने?")) {
+            localStorage.removeItem('sagarmatha_form_data');
+            currentEnglishName = null;
+            loadedRecordId = null;
+            document.getElementById('dbSearch').value = '';
+            document.getElementById('searchResults').style.display = 'none';
+            document.querySelectorAll('.auto-save').forEach(i => { i.value = ''; });
+            loadFromLocalStorage();
+        }
+    }
+
+    function toggleSymbolSection2() {
+        const section = document.getElementById('symbolSection2');
+        section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // ===== COMPILE ALL FORM DATA =====
+    function compileAllData() {
+        const mainInputs = Array.from(document.querySelectorAll('.auto-save')).map(i => i.value);
+        const tableData = Array.from(document.querySelectorAll('#tableBody tr')).map(row =>
+            Array.from(row.querySelectorAll('input, textarea')).map(c => c.value)
+        );
+        return { mainInputs, tableData };
+    }
+
+    // ===== MANUAL CLOUD SAVE FUNCTION =====
+    function cloudSaveRecord() {
+        // ===== NEW record: no password. EDIT of an existing cloud record: Admin login required =====
+        if (loadedRecordId && !isAdminLoggedIn()) {
+            alert("❌ सेभ भइसकेको record Edit गर्न Admin Login आवश्यक छ!\n'🔐 Admin Only' बटन दबाएर Passcode दिनुहोस्।");
+            return;
+        }
+
+        if (!db) {
+            alert("☁️ Firebase अभी जडान हुन सकेको छैन। थोरै पछि पुनः प्रयास गर्नुहोस्।");
+            return;
+        }
+
+        let defaultName = currentEnglishName ? currentEnglishName : "";
+        let engName = prompt("English ma ऋणीको नाम टाइप गर्नुहोस् (जस्तै: Ram):", defaultName);
+
+        if (engName === null) return;
+        engName = engName.trim();
+
+        if (!engName) {
+            alert("नाम खाली छोड्न मिल्दैन !");
+            return;
+        }
+
+        const recordPathName = toRecordId(engName);
+
+        // Same name already saved in cloud = editing/replacing an existing record -> Admin only
+        if (allIndexRecords[recordPathName] && !isAdminLoggedIn()) {
+            alert("❌ '" + allIndexRecords[recordPathName] + "' नामको record पहिले नै सेभ छ।\nसेभ भइसकेको record Edit/Replace गर्न Admin Login आवश्यक छ!\n'🔐 Admin Only' बटन दबाएर Passcode दिनुहोस्।");
+            return;
+        }
+
+        // Another (different) saved record already has this name -> ask before overwriting
+        if (recordPathName !== loadedRecordId && allIndexRecords[recordPathName]) {
+            if (!confirm("'" + allIndexRecords[recordPathName] + "' नामको record पहिले नै क्लाउडमा छ।\nयसलाई replace गर्ने?")) return;
+        }
+
+        document.getElementById('statusText').innerText = "Saving to Cloud...";
+        const payload = compileAllData();
+        payload['englishName'] = engName;
+
+        const updates = {};
+
+        // Name changed while editing an existing cloud record -> optionally remove the old one (rename)
+        let removedOld = false;
+        if (loadedRecordId && loadedRecordId !== recordPathName) {
+            if (confirm("नाम परिवर्तन गरिएको छ।\nपुरानो record (" + (allIndexRecords[loadedRecordId] || loadedRecordId) + ") क्लाउडबाट हटाउने?\n\nOK = हटाउने (नाम परिवर्तन)\nCancel = पुरानो पनि राख्ने")) {
+                updates['/' + CLOUD_INDEX_PATH + '/' + loadedRecordId] = null;
+                updates['/' + CLOUD_DETAILS_PATH + '/' + loadedRecordId] = null;
+                removedOld = true;
+            }
+        }
+        updates['/' + CLOUD_INDEX_PATH + '/' + recordPathName] = engName;
+        updates['/' + CLOUD_DETAILS_PATH + '/' + recordPathName] = payload;
+
+        db.ref().update(updates)
+            .then(() => {
+                currentEnglishName = engName;
+                loadedRecordId = recordPathName;
+                document.getElementById('dbSearch').value = engName;
+                document.getElementById('statusText').innerText = "Live Connected ☁️";
+                alert("डाटा सफलतापूर्वक क्लाउडमा सुरक्षित भयो (" + engName + ")" + (removedOld ? "\nपुरानो record हटाइयो।" : ""));
+            })
+            .catch((err) => {
+                console.error(err);
+                document.getElementById('statusText').innerText = "Error Saving";
+                alert("डाटा सेभ गर्न सकिएन!\n" + err.message);
+            });
+    }
+
+    // ===== MANUAL LOCAL SAVE (JSON BACKUP) =====
+    function localSaveRecord() {
+        let defaultName = currentEnglishName ? currentEnglishName : "loan_backup";
+        let filename = prompt("ब्याकअप फाइलको नाम दिनुहोस्:", defaultName);
+        if (filename === null) return;
+        filename = filename.trim().replace(/[^a-zA-Z0-9_]/g, "_");
+        if (!filename) filename = "loan_backup";
+
+        const payload = compileAllData();
+        payload['englishName'] = currentEnglishName || filename;
+
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 4));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", filename + ".json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        alert("स्थानीय JSON ब्याकअप फाइल सफलतापूर्वक डाउनलोड भयो।");
+    }
+
+    // ===== LOCAL RESTORE BACKUP TRIGGERS =====
+    function triggerRestore() {
+        document.getElementById('restoreFile').click();
+    }
+
+    function localRestoreRecord(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (!data || !Array.isArray(data.mainInputs)) throw new Error('Invalid structure');
+                applyParsedDataToUI(data);
+                alert("ब्याकअप फाइलबाट सबै डाटाहरू सफलतापूर्वक रिस्टोर भयो!");
+            } catch (err) {
+                console.error(err);
+                alert("त्रुटि: यो मान्य JSON ब्याकअप फाइल होइन।");
+            }
+        };
+        reader.readAsText(file);
+        input.value = ''; // Reset input selection
+    }
+
+    // ===== CORE INTERFACES DATA POPULATION =====
+    function applyParsedDataToUI(data) {
+        if (!data) return;
+        currentEnglishName = data.englishName || null;
+        if (currentEnglishName) {
+            document.getElementById('dbSearch').value = currentEnglishName;
+        }
+
+        const mainInputs = document.querySelectorAll('.auto-save');
+        if (data.mainInputs) {
+            data.mainInputs.forEach((val, i) => {
+                if (mainInputs[i]) { mainInputs[i].value = val; updateFont(mainInputs[i]); }
+            });
+        }
+        document.getElementById('tableBody').innerHTML = "";
+        if (data.tableData && data.tableData.length > 0) {
+            data.tableData.forEach(rowData => {
+                const formattedRow = rowData.length === 5 ? ['', ...rowData] : rowData;
+                addRow(formattedRow);
+            });
+        } else {
+            for (let i = 0; i < 6; i++) addRow();
+        }
+        saveToLocalStorage();
+    }
+
+    // ===== ON-DEMAND CLOUD LOADING FUNCTION =====
+    function loadFullRecord(id) {
+        if (!db) {
+            alert("☁️ Firebase अभी जडान हुन सकेको छैन।");
+            return;
+        }
+
+        document.getElementById('statusText').innerText = "Loading details...";
+        db.ref(CLOUD_DETAILS_PATH + '/' + id).once('value', (snapshot) => {
+            const data = snapshot.val();
+            if (!data) {
+                alert("डाटा पाइएन");
+                document.getElementById('statusText').innerText = "Live Connected ☁️";
+                return;
+            }
+            applyParsedDataToUI(data);
+            loadedRecordId = id;
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('statusText').innerText = "Live Connected ☁️";
+        }).catch((err) => {
+            console.error(err);
+            alert("डाटा लोड गर्न सकिएन");
+            document.getElementById('statusText').innerText = "Error Loading";
+        });
+    }
+
+    // ===== TOTAL SAVED RECORDS COUNT =====
+    function updateRecordCount() {
+        const el = document.getElementById('recordCount');
+        if (el) el.textContent = '📊 Total Records: ' + Object.keys(allIndexRecords).length;
+    }
+
+    // ===== DELETE CLOUD RECORD =====
+    function deleteCloudRecord(id, displayName) {
+        // ===== ADMIN LOGIN CHECK =====
+        if (!isAdminLoggedIn()) {
+            alert("❌ Admin Login आवश्यक छ!\n'🔐 Admin Only' बटन दबाएर Passcode दिनुहोस्।");
+            return;
+        }
+        if (!db) {
+            alert("☁️ Firebase अभी जडान हुन सकेको छैन।");
+            return;
+        }
+        if (!confirm("'" + displayName + "' को record क्लाउडबाट सधैंका लागि हटाउने?\n\n⚠️ यो काम फिर्ता गर्न मिल्दैन।")) return;
+
+        const updates = {};
+        updates['/' + CLOUD_INDEX_PATH + '/' + id] = null;
+        updates['/' + CLOUD_DETAILS_PATH + '/' + id] = null;
+
+        document.getElementById('statusText').innerText = "Deleting...";
+        db.ref().update(updates)
+            .then(() => {
+                if (loadedRecordId === id) {
+                    loadedRecordId = null;
+                    currentEnglishName = null;
+                    document.getElementById('dbSearch').value = '';
+                }
+                document.getElementById('searchResults').style.display = 'none';
+                document.getElementById('statusText').innerText = "Live Connected ☁️";
+                alert("क्लाउडबाट record हटाइयो (" + displayName + ")। फारममा भएको डाटा यथावत् छ।");
+            })
+            .catch((err) => {
+                console.error(err);
+                document.getElementById('statusText').innerText = "Error Deleting";
+                alert("Record हटाउन सकिएन!\n" + err.message);
+            });
+    }
+
+    // Delete the record currently open (loaded from / saved to cloud)
+    function deleteCurrentRecord() {
+        if (!isAdminLoggedIn()) {
+            alert("❌ Admin Login आवश्यक छ!\n'🔐 Admin Only' बटन दबाएर Passcode दिनुहोस्।");
+            return;
+        }
+        if (!loadedRecordId) {
+            alert("पहिले Search बाट record खोल्नुहोस् (वा हटाउन खोज्ने नामको अगाडिको 🗑️ थिच्नुहोस्)।");
+            return;
+        }
+        deleteCloudRecord(loadedRecordId, allIndexRecords[loadedRecordId] || currentEnglishName || loadedRecordId);
+    }
+
+    // ===== INDEX LISTENER FOR CLOUD SEARCH =====
+    if (db) {
+        db.ref(CLOUD_INDEX_PATH).on('value', (snapshot) => {
+            allIndexRecords = snapshot.val() || {};
+            updateRecordCount();
+        });
+    }
+
+    // English-wise real-time search input listener
+    document.getElementById('dbSearch').addEventListener('input', function(e) {
+        const searchVal = e.target.value.toLowerCase().trim();
+        const resultsUl = document.getElementById('searchResults');
+        resultsUl.innerHTML = '';
+
+        if (!searchVal) {
+            resultsUl.style.display = 'none';
+            return;
+        }
+
+        if (!db || !firebaseConnected) {
+            resultsUl.innerHTML = '<li style="padding: 8px; color: #999; font-family: sans-serif;">☁️ क्लाउड खोज उपलब्ध छैन - Firebase लोड हुन प्रतीक्षा गर्नुहोस्</li>';
+            resultsUl.style.display = 'block';
+            return;
+        }
+
+        let matches = 0;
+        for (let id in allIndexRecords) {
+            const name = allIndexRecords[id];
+            if (name.toLowerCase().includes(searchVal)) {
+                const li = document.createElement('li');
+                li.style.display = 'flex';
+                li.style.justifyContent = 'space-between';
+                li.style.alignItems = 'center';
+                const nameSpan = document.createElement('span');
+                nameSpan.style.setProperty('font-family', 'sans-serif', 'important');
+                nameSpan.style.setProperty('font-size', '14px', 'important');
+                nameSpan.style.setProperty('font-weight', 'normal', 'important');
+                nameSpan.innerText = name;
+                const delSpan = document.createElement('span');
+                delSpan.className = 'del-rec';
+                delSpan.title = 'Delete';
+                delSpan.innerText = '🗑️';
+                delSpan.onclick = (ev) => { ev.stopPropagation(); deleteCloudRecord(id, name); };
+                li.appendChild(nameSpan);
+                li.appendChild(delSpan);
+                li.onclick = () => loadFullRecord(id);
+                resultsUl.appendChild(li);
+                matches++;
+            }
+        }
+
+        resultsUl.style.display = matches > 0 ? 'block' : 'none';
+    });
+
+    // ===== ADMIN LOGIN SYSTEM =====
+    let adminLoggedIn = false;
+    const CORRECT_PASSCODE = "12345"; // ⚠️ आपनो passcode यहाँ बदल्नु!
+
+    function isAdminLoggedIn() {
+        return adminLoggedIn;
+    }
+
+    function openAdminLoginBox() {
+        const loginBox = document.getElementById('adminLoginBox');
+
+        if (loginBox.classList.contains('show')) {
+            closeAdminLoginBox();
+            return;
+        }
+
+        loginBox.classList.add('show');
+        document.getElementById('adminPasscode').focus();
+        document.getElementById('adminLoginMessage').innerHTML = '';
+        document.getElementById('adminPasscode').value = '';
+    }
+
+    function closeAdminLoginBox() {
+        const loginBox = document.getElementById('adminLoginBox');
+        loginBox.classList.remove('show');
+        document.getElementById('adminPasscode').value = '';
+        document.getElementById('adminLoginMessage').innerHTML = '';
+    }
+
+    function validateAdminPasscode() {
+        const enteredPasscode = document.getElementById('adminPasscode').value;
+        const messageEl = document.getElementById('adminLoginMessage');
+
+        if (enteredPasscode === '') {
+            messageEl.innerHTML = '<span class="admin-login-box-error">❌ Passcode खाली छ!</span>';
+            return;
+        }
+
+        if (enteredPasscode === CORRECT_PASSCODE) {
+            adminLoggedIn = true;
+            messageEl.innerHTML = '<span class="admin-login-box-success">✅ Login Success!</span>';
+
+            const badge = document.getElementById('adminStatusBadge');
+            badge.className = 'admin-status-badge unlocked';
+            badge.innerHTML = '🔓 खोलिएको छ';
+
+            setTimeout(() => {
+                closeAdminLoginBox();
+            }, 1500);
+        } else {
+            messageEl.innerHTML = '<span class="admin-login-box-error">❌ गलत Passcode!</span>';
+            document.getElementById('adminPasscode').value = '';
+            document.getElementById('adminPasscode').focus();
+        }
+    }
+
+    // Enter key support for passcode input
+    document.addEventListener('DOMContentLoaded', function() {
+        const passcodeInput = document.getElementById('adminPasscode');
+        if (passcodeInput) {
+            passcodeInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    validateAdminPasscode();
+                }
+            });
+        }
+    });
+
+    // Click outside the box to close
+    document.addEventListener('click', function(e) {
+        const loginBox = document.getElementById('adminLoginBox');
+        const adminBtn = e.target.closest('button[onclick*="openAdminLoginBox"]');
+
+        if (loginBox.classList.contains('show') && !loginBox.contains(e.target) && !adminBtn) {
+            closeAdminLoginBox();
+        }
+    });
+
+    window.onload = loadFromLocalStorage;
+</script>
+
+</body>
+</html>
